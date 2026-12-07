@@ -10,6 +10,7 @@ aceito; para mudar uma decisão, crie um novo ADR que a substitua (`Supersedes`)
 | [0003](./0003-ambiente-offline.md) | Ambiente offline por padrão | Aceito |
 | [0004](./0004-airbyte-real.md) | Airbyte como conexão real e versionada | Aceito |
 | [0005](./0005-regras-de-qualidade-no-contrato.md) | Regras de qualidade no contrato de tracking | Aceito |
-| [0006](./0006-newsletter-em-tres-formatos.md) | Newsletter em três formatos | Aceito |
+| [0006](./0006-newsletter-em-tres-formatos.md) | Newsletter em três formatos | Substituído pelo 0007 |
+| [0007](./0007-newsletter-roteiro-e-texto-ditado.md) | Newsletter: roteiro + texto ditado pelo autor | Aceito |
 
 Formato de cada ADR: **Contexto → Decisão → Consequências → Alternativas**.

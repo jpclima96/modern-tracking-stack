@@ -188,9 +188,9 @@ Uma fase/PR só está "pronta" quando **todos** os itens abaixo são verdadeiros
 - [ ] Nenhuma decisão arquitetural substituída sem ADR justificando.
 - [ ] Sem PII, sem Python, sem web app não justificada.
 - [ ] Conteúdo de portfólio criado/atualizado quando a fase agrega narrativa.
-- [ ] **Edição da newsletter do LinkedIn criada em `content/newsletter/`** para a
-      fase, nos três formatos (`.md`, `.tecnico.txt`, `.linkedin.txt` — ver
-      seção 16). Nenhuma fase é concluída sem o artigo correspondente.
+- [ ] **Roteiro da newsletter criado em `content/newsletter/NN-slug.roteiro.md`**
+      (seção 16). O texto final é ditado pelo autor e registrado depois, sem
+      bloquear a fase seguinte (ADR 0007).
 
 ## 14. Regras específicas para trabalhar pelo celular
 
@@ -215,34 +215,27 @@ IMPLEMENTAR→ criar/editar arquivos, mudanças pequenas
 TESTAR     → rodar QA / dbt / lint conforme a fase
 AUDITAR    → auto-revisão contra a Definition of Done
 DOCUMENTAR → atualizar README, docs, ADRs, dicionário
-CRIAR CONTEÚDO → escrever a edição da newsletter do LinkedIn da fase (seção 16)
+CRIAR CONTEÚDO → escrever o roteiro da newsletter da fase (seção 16)
 ```
 
 Nenhuma etapa é pulada. Se uma etapa não se aplica, isso é dito explicitamente
 na descrição do PR, com justificativa. A etapa **CRIAR CONTEÚDO** só se dá por
-cumprida com a edição da newsletter escrita em `content/newsletter/`.
+cumprida com o roteiro da edição escrito em `content/newsletter/`.
 
 ## 16. Newsletter do LinkedIn
 
-Toda fase do projeto deve gerar **obrigatoriamente** uma edição da newsletter do
-LinkedIn. Nenhuma fase pode ser considerada concluída sem que exista um artigo
-correspondente em:
+Toda fase do projeto gera uma edição da newsletter da série **"Building a
+Modern Tracking Stack"**, em `content/newsletter/`. A newsletter documenta a
+construção do projeto fase por fase.
 
-```
-content/newsletter/
-```
-
-A newsletter documenta a construção do projeto "Modern Tracking Stack" fase por
-fase.
+**O texto publicado é do autor.** O Claude escreve o roteiro; o autor dita o
+texto com as próprias palavras; o Claude faz só uma revisão leve (ADR 0007).
 
 ### Objetivo editorial
 
-A newsletter deve transformar cada etapa técnica do projeto em um conteúdo
-educacional aprofundado sobre: Tracking Engineering, Digital Analytics, Martech,
-Measurement, Analytics Engineering, Marketing Data Engineering e Data Quality.
-
-O conteúdo **não** deve ser apenas um resumo do que foi implementado. Cada edição
-deve:
+Transformar cada etapa técnica em conteúdo educacional sobre Tracking
+Engineering, Digital Analytics, Martech, Measurement, Analytics Engineering,
+Marketing Data Engineering e Data Quality. Cada edição deve:
 
 1. Apresentar um problema real de Tracking/Martech.
 2. Explicar por que esse problema importa.
@@ -253,110 +246,73 @@ deve:
 7. Discutir trade-offs e alternativas.
 8. Apresentar os principais aprendizados da fase.
 
+O roteiro cobre esses oito pontos para que o ditado não esqueça nenhum.
+
 ### Fonte de verdade
 
-A newsletter é escrita **somente depois** da implementação da fase. Fontes
-primárias: código criado, documentação, arquitetura, testes executados, decisões
-tomadas, problemas encontrados e trade-offs identificados.
+O roteiro é escrito **somente depois** da implementação da fase. Fontes
+primárias: código criado, documentação, arquitetura, testes executados,
+decisões tomadas, problemas encontrados e trade-offs identificados.
 
 **Nunca inventar:** resultados, métricas, incidentes, ganhos de performance,
-problemas ou aprendizados. Se uma afirmação não puder ser sustentada pelo
-projeto, ela não é apresentada como algo observado.
+problemas ou aprendizados. Vale para o roteiro e para a revisão do texto
+ditado: se o autor afirmar algo que o projeto não sustenta, o Claude aponta.
+
+### Fluxo
+
+```
+1. ROTEIRO   (Claude) → NN-slug.roteiro.md
+2. DITADO    (autor)  → grava no celular e cola a transcrição na conversa
+3. REVISÃO   (Claude) → revisão leve, com lista do que foi alterado
+4. FINAL     (Claude) → NN-slug.txt, texto puro pronto para colar
+```
+
+### O que entra no roteiro
+
+Fatos em tópicos curtos, **sem prosa pronta para publicar**:
+
+- posição na série e 3 opções de título;
+- o problema (com um exemplo concreto, se houver no projeto);
+- o conceito em uma ou duas frases;
+- o que foi feito, com nomes de arquivos;
+- resultados reais dos testes (saídas, números observados);
+- decisões, alternativas descartadas e trade-offs;
+- problemas encontrados durante a fase;
+- tema da próxima edição;
+- perguntas para guiar o ditado (incluindo "o que você aprendeu?", que é do
+  autor, não do roteiro);
+- sugestões de imagem de capa e de diagrama técnico.
+
+### Regras da revisão leve
+
+Permitido: pontuação, maiúsculas, erros de digitação, grafia de termos técnicos
+mal transcritos (ex.: "data leier" → Data Layer), quebra em parágrafos e
+remoção de vícios de fala repetidos ("né", "tipo", "então").
+
+Proibido: acrescentar frases, trocar palavras por sinônimos, reordenar ideias,
+"melhorar" o estilo ou corrigir erro de fato em silêncio. Erros de fato e
+trechos confusos são listados para o autor decidir.
+
+Toda revisão termina com a lista do que foi alterado.
 
 ### Idioma
 
-Todo o conteúdo é escrito em **português**. Termos técnicos consolidados podem
-permanecer em inglês quando isso melhorar a clareza — por exemplo: Data Layer,
-Tracking Plan, Measurement Plan, Data Quality, staging, marts, server-side,
-Analytics Engineering.
-
-### Estilo
-
-Técnica mas acessível, didática, aprofundada, prática, profissional, opinativa
-quando houver argumentos técnicos, e baseada no projeto.
-
-Evitar: linguagem genérica de IA, excesso de emojis, clickbait, frases
-motivacionais, listas superficiais, afirmações exageradas e transformar
-hipóteses em fatos.
-
-### Estrutura recomendada
-
-```
-# Título
-Abertura apresentando o problema.
-
-## O problema
-Explique o problema de negócio ou técnico.
-
-## O conceito
-Explique os conceitos necessários para entender a solução.
-
-## Como implementei no Modern Tracking Stack
-Use exemplos reais do projeto.
-
-## Arquitetura
-Apresente a arquitetura ou fluxo relevante.
-
-## Decisões e trade-offs
-Explique por que determinadas decisões foram tomadas e quais alternativas existiam.
-
-## O que aprendi
-Apresente os principais aprendizados da implementação.
-
-## Conclusão
-Conecte o aprendizado ao contexto mais amplo de Tracking e Martech.
-
-## Próxima parte
-Apresente brevemente o tema da próxima edição.
-```
-
-### Elementos adicionais
-
-Ao final do arquivo, incluir:
-
-- descrição curta da edição para publicação no LinkedIn;
-- sugestão de imagem de capa;
-- sugestão de diagrama técnico;
-- 3 títulos alternativos.
-
-### Série
-
-Todas as edições fazem parte da série **"Building a Modern Tracking Stack"**.
-Cada edição indica sua posição na série. Exemplos:
-
-```
-Building a Modern Tracking Stack #01
-Tracking não deveria começar no GTM
-
-Building a Modern Tracking Stack #02
-Seu Tracking Plan deveria ser um contrato de dados
-
-Building a Modern Tracking Stack #03
-Sua Data Layer deveria ser tratada como uma API
-```
+Português. Termos técnicos consolidados podem ficar em inglês (Data Layer,
+Tracking Plan, Data Quality, staging, marts, server-side, Analytics
+Engineering).
 
 ### Convenção de arquivo
 
-A partir da edição #03, cada edição tem **três arquivos** (ADR 0006), nomeados
-por número da série e slug:
+| Arquivo | Quem | Conteúdo |
+|---------|------|----------|
+| `NN-slug.roteiro.md` | Claude | Roteiro factual da fase |
+| `NN-slug.txt` | Autor (revisão leve do Claude) | Texto final, texto puro, pronto para colar |
 
-| Arquivo | Conteúdo |
-|---------|----------|
-| `NN-slug.md` | Artigo técnico canônico, com a estrutura recomendada acima |
-| `NN-slug.tecnico.txt` | O mesmo artigo técnico em **texto puro**, pronto para colar no LinkedIn |
-| `NN-slug.linkedin.txt` | Versão **amigável para não técnicos**, em texto puro |
+O andamento de cada edição (roteiro pronto, texto recebido, publicado) fica em
+`content/newsletter/README.md`.
 
-Regras das versões `.txt`:
-
-- Sem sintaxe Markdown (`#`, `**`, crases, blocos de código). Código vira linhas
-  indentadas; títulos viram linhas simples separadas por linha em branco.
-- Escritas para colar direto no editor do LinkedIn pelo celular.
-- Evitam construções genéricas de IA, como "não é X, é Y".
-- A versão amigável troca jargão por analogias e linguagem do dia a dia, sem
-  inventar fatos — vale a mesma regra de fonte de verdade.
-
-O `.md` é a fonte; os `.txt` são escritos na mesma entrega e não podem
-contradizê-lo. As edições #01 e #02 existem só em `.md`.
+As edições #01 a #04 foram escritas pelo Claude no formato anterior (ADR 0006)
+e permanecem como registro histórico.
 
 ---
 

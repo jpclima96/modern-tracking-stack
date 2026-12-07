@@ -1,6 +1,6 @@
 # ADR 0006 — Newsletter em três formatos
 
-- **Status:** Aceito
+- **Status:** Substituído pelo [ADR 0007](./0007-newsletter-roteiro-e-texto-ditado.md) a partir da edição #05
 - **Data:** 2026-12-07
 - **Altera:** seção 16 do `CLAUDE.md` (convenção de arquivo da newsletter)
 

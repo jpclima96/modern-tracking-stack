@@ -1,14 +1,15 @@
 {
   "name": "mts-qa",
   "version": "1.0.0",
-  "description": "QA em Node.js do Modern Tracking Stack: gera o schema.json a partir do tracking plan e valida a consistência do contrato.",
+  "description": "QA em Node.js do Modern Tracking Stack: gera artefatos a partir do tracking plan, valida eventos contra o contrato e testa o próprio QA.",
   "type": "commonjs",
   "scripts": {
     "generate-schema": "node generate-schema.js",
     "generate-datalayer": "node generate-datalayer.js",
     "generate": "node generate-schema.js && node generate-datalayer.js",
     "check": "node generate-schema.js --check && node generate-datalayer.js --check",
-    "test": "npm run check"
+    "validate": "node validate-events.js",
+    "test": "npm run check && node --test test/*.test.js"
   },
   "license": "MIT",
   "dependencies": {

@@ -1,0 +1,9 @@
+[
+  { "event": "add_to_cart", "params": { "item_id": "SKU-123", "quantity": 1, "currency": "BRL" } },
+  { "event": "add_to_cart", "params": { "item_id": "SKU-123", "quantity": "2", "value": 119.8, "currency": "BRL" } },
+  { "event": "purchase", "params": { "transaction_id": "T-10003", "value": 59.9, "currency": "BRL", "num_items": 1, "email": "cliente@exemplo.com" } },
+  { "event": "addToCart", "params": { "item_id": "SKU-123", "quantity": 1, "value": 59.9, "currency": "BRL" } },
+  { "event": "view_item", "params": { "item_id": "SKU-123", "item_name": "Camiseta Exemplo", "price": 59.9, "currency": "reais" } },
+  { "event": "add_to_cart", "params": { "item_id": "SKU-123", "quantity": 0, "value": 0, "currency": "BRL" } },
+  { "event": "purchase", "params": { "transaction_id": "T-10004", "value": -59.9, "currency": "BRL", "num_items": 1 } }
+]

@@ -9,6 +9,9 @@
 # - Sem PII (e-mail, nome, telefone em claro).
 # - Tipos válidos por parâmetro: string, integer, number, boolean.
 # - "required: true" marca parâmetro obrigatório.
+# - Regras de qualidade opcionais por parâmetro:
+#     pattern: expressão regular que strings devem respeitar
+#     minimum: menor valor aceito para integer/number
 
 version: 1
 currency_note: Valores monetários usam ISO-4217 (ex. BRL) no parâmetro currency.
@@ -41,10 +44,12 @@ events:
         type: number
         required: true
         description: Preço unitário do produto.
+        minimum: 0
       currency:
         type: string
         required: true
         description: Moeda ISO-4217 (ex. BRL).
+        pattern: "^[A-Z]{3}$"
 
   add_to_cart:
     description: Usuário adiciona um item ao carrinho.
@@ -57,14 +62,17 @@ events:
         type: integer
         required: true
         description: Quantidade adicionada.
+        minimum: 1
       value:
         type: number
         required: true
         description: Valor total adicionado (price * quantity).
+        minimum: 0
       currency:
         type: string
         required: true
         description: Moeda ISO-4217 (ex. BRL).
+        pattern: "^[A-Z]{3}$"
 
   begin_checkout:
     description: Usuário inicia o processo de checkout.
@@ -73,14 +81,17 @@ events:
         type: number
         required: true
         description: Valor total do carrinho no início do checkout.
+        minimum: 0
       currency:
         type: string
         required: true
         description: Moeda ISO-4217 (ex. BRL).
+        pattern: "^[A-Z]{3}$"
       num_items:
         type: integer
         required: true
         description: Quantidade de itens no carrinho.
+        minimum: 1
 
   purchase:
     description: Compra concluída com sucesso.
@@ -93,14 +104,17 @@ events:
         type: number
         required: true
         description: Receita total da transação.
+        minimum: 0
       currency:
         type: string
         required: true
         description: Moeda ISO-4217 (ex. BRL).
+        pattern: "^[A-Z]{3}$"
       num_items:
         type: integer
         required: true
         description: Quantidade de itens comprados.
+        minimum: 1
 
   sign_up:
     description: Usuário cria uma conta.

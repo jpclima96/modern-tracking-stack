@@ -33,7 +33,8 @@
 
 ## Fluxo do dado (contract-first)
 
-1. Um evento nasce em `tracking-plan/events.yaml` (o contrato).
+1. Um evento nasce em `tracking-plan/events.yaml` (o contrato), com tipos,
+   obrigatoriedade e regras de qualidade ([ADR 0005](./decisions/0005-regras-de-qualidade-no-contrato.md)).
 2. O contrato dirige a implementação no **GTM/dataLayer**.
 3. O **QA (Node.js)** valida eventos capturados contra `tracking-plan/schema.json`.
 4. Eventos aprovados chegam ao **BigQuery** (GA4 export / Airbyte).

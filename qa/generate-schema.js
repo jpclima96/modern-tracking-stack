@@ -31,6 +31,30 @@ function loadContract() {
   return doc;
 }
 
+/**
+ * Repassa as regras de qualidade opcionais do contrato para o schema.
+ * pattern só vale para string; minimum só para integer/number.
+ */
+function addQualityRules(eventName, param, spec, target) {
+  const where = `Evento '${eventName}', parâmetro '${param}'`;
+  if (spec.pattern !== undefined) {
+    if (spec.type !== "string") {
+      throw new Error(`${where}: 'pattern' só se aplica a string.`);
+    }
+    new RegExp(spec.pattern); // falha cedo se a regex for inválida
+    target.pattern = spec.pattern;
+  }
+  if (spec.minimum !== undefined) {
+    if (spec.type !== "integer" && spec.type !== "number") {
+      throw new Error(`${where}: 'minimum' só se aplica a integer/number.`);
+    }
+    if (typeof spec.minimum !== "number") {
+      throw new Error(`${where}: 'minimum' deve ser numérico.`);
+    }
+    target.minimum = spec.minimum;
+  }
+}
+
 /** Constrói o subschema de parâmetros de um evento. */
 function buildParamsSchema(eventName, params) {
   const properties = {};
@@ -44,6 +68,7 @@ function buildParamsSchema(eventName, params) {
     }
     properties[param] = { type: spec.type };
     if (spec.description) properties[param].description = spec.description;
+    addQualityRules(eventName, param, spec, properties[param]);
     if (spec.required === true) required.push(param);
   }
   return {

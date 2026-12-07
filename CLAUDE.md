@@ -101,6 +101,7 @@ modern-tracking-stack/
 │   ├── tests/
 │   └── dbt_project.yml
 ├── qa/                       # QA em Node.js
+├── content/newsletter/       # newsletter do LinkedIn (seção 16)
 └── .github/workflows/        # CI: lint, QA, dbt build
 ```
 
@@ -109,6 +110,8 @@ modern-tracking-stack/
 - **Contract-first**: nenhum evento existe sem estar em `tracking-plan/events.yaml`.
 - **Nomes de eventos** em `snake_case`, orientados a ação (`add_to_cart`, `sign_up`).
 - **Parâmetros** tipados e documentados; marcar obrigatórios vs. opcionais.
+- **Regras de qualidade** (`pattern`, `minimum`) declaradas no próprio contrato,
+  nunca no código do validador (ADR 0005).
 - **dataLayer é o único mecanismo** de comunicação site → GTM.
 - Um evento só entra em produção após passar no **QA** contra o schema.
 - **Sem PII** no tracking (sem e-mail, nome, telefone em claro).
@@ -186,7 +189,8 @@ Uma fase/PR só está "pronta" quando **todos** os itens abaixo são verdadeiros
 - [ ] Sem PII, sem Python, sem web app não justificada.
 - [ ] Conteúdo de portfólio criado/atualizado quando a fase agrega narrativa.
 - [ ] **Edição da newsletter do LinkedIn criada em `content/newsletter/`** para a
-      fase (ver seção 16). Nenhuma fase é concluída sem o artigo correspondente.
+      fase, nos três formatos (`.md`, `.tecnico.txt`, `.linkedin.txt` — ver
+      seção 16). Nenhuma fase é concluída sem o artigo correspondente.
 
 ## 14. Regras específicas para trabalhar pelo celular
 
@@ -333,8 +337,26 @@ Sua Data Layer deveria ser tratada como uma API
 
 ### Convenção de arquivo
 
-Um arquivo Markdown por edição, nomeado por número da série e slug:
-`content/newsletter/NN-slug.md` (ex.: `01-tracking-nao-comeca-no-gtm.md`).
+A partir da edição #03, cada edição tem **três arquivos** (ADR 0006), nomeados
+por número da série e slug:
+
+| Arquivo | Conteúdo |
+|---------|----------|
+| `NN-slug.md` | Artigo técnico canônico, com a estrutura recomendada acima |
+| `NN-slug.tecnico.txt` | O mesmo artigo técnico em **texto puro**, pronto para colar no LinkedIn |
+| `NN-slug.linkedin.txt` | Versão **amigável para não técnicos**, em texto puro |
+
+Regras das versões `.txt`:
+
+- Sem sintaxe Markdown (`#`, `**`, crases, blocos de código). Código vira linhas
+  indentadas; títulos viram linhas simples separadas por linha em branco.
+- Escritas para colar direto no editor do LinkedIn pelo celular.
+- Evitam construções genéricas de IA, como "não é X, é Y".
+- A versão amigável troca jargão por analogias e linguagem do dia a dia, sem
+  inventar fatos — vale a mesma regra de fonte de verdade.
+
+O `.md` é a fonte; os `.txt` são escritos na mesma entrega e não podem
+contradizê-lo. As edições #01 e #02 existem só em `.md`.
 
 ---
 

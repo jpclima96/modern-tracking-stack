@@ -86,11 +86,15 @@ function buildSpecMarkdown(contract, samples) {
     lines.push("");
     if (def.description) lines.push(def.description);
     lines.push("");
-    lines.push("| Parâmetro | Tipo | Obrigatório |");
-    lines.push("|-----------|------|-------------|");
+    lines.push("| Parâmetro | Tipo | Obrigatório | Regras |");
+    lines.push("|-----------|------|-------------|--------|");
     for (const [param, spec] of Object.entries(def.parameters || {})) {
+      const rules = [];
+      if (spec.pattern !== undefined) rules.push(`padrão \`${spec.pattern}\``);
+      if (spec.minimum !== undefined) rules.push(`mínimo ${spec.minimum}`);
       lines.push(
-        `| \`${param}\` | ${spec.type} | ${spec.required ? "sim" : "não"} |`
+        `| \`${param}\` | ${spec.type} | ${spec.required ? "sim" : "não"} | ` +
+          `${rules.length ? rules.join(", ") : "—"} |`
       );
     }
     lines.push("");

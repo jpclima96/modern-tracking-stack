@@ -8,10 +8,10 @@ A dataLayer é o **único** canal entre o site e o GTM. Cada evento do contrato 
 
 Visualização de qualquer página do site.
 
-| Parâmetro | Tipo | Obrigatório |
-|-----------|------|-------------|
-| `page_location` | string | sim |
-| `page_title` | string | sim |
+| Parâmetro | Tipo | Obrigatório | Regras |
+|-----------|------|-------------|--------|
+| `page_location` | string | sim | — |
+| `page_title` | string | sim | — |
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -28,12 +28,12 @@ window.dataLayer.push({
 
 Usuário visualiza a página de um produto.
 
-| Parâmetro | Tipo | Obrigatório |
-|-----------|------|-------------|
-| `item_id` | string | sim |
-| `item_name` | string | sim |
-| `price` | number | sim |
-| `currency` | string | sim |
+| Parâmetro | Tipo | Obrigatório | Regras |
+|-----------|------|-------------|--------|
+| `item_id` | string | sim | — |
+| `item_name` | string | sim | — |
+| `price` | number | sim | mínimo 0 |
+| `currency` | string | sim | padrão `^[A-Z]{3}$` |
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -52,12 +52,12 @@ window.dataLayer.push({
 
 Usuário adiciona um item ao carrinho.
 
-| Parâmetro | Tipo | Obrigatório |
-|-----------|------|-------------|
-| `item_id` | string | sim |
-| `quantity` | integer | sim |
-| `value` | number | sim |
-| `currency` | string | sim |
+| Parâmetro | Tipo | Obrigatório | Regras |
+|-----------|------|-------------|--------|
+| `item_id` | string | sim | — |
+| `quantity` | integer | sim | mínimo 1 |
+| `value` | number | sim | mínimo 0 |
+| `currency` | string | sim | padrão `^[A-Z]{3}$` |
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -76,11 +76,11 @@ window.dataLayer.push({
 
 Usuário inicia o processo de checkout.
 
-| Parâmetro | Tipo | Obrigatório |
-|-----------|------|-------------|
-| `value` | number | sim |
-| `currency` | string | sim |
-| `num_items` | integer | sim |
+| Parâmetro | Tipo | Obrigatório | Regras |
+|-----------|------|-------------|--------|
+| `value` | number | sim | mínimo 0 |
+| `currency` | string | sim | padrão `^[A-Z]{3}$` |
+| `num_items` | integer | sim | mínimo 1 |
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -98,12 +98,12 @@ window.dataLayer.push({
 
 Compra concluída com sucesso.
 
-| Parâmetro | Tipo | Obrigatório |
-|-----------|------|-------------|
-| `transaction_id` | string | sim |
-| `value` | number | sim |
-| `currency` | string | sim |
-| `num_items` | integer | sim |
+| Parâmetro | Tipo | Obrigatório | Regras |
+|-----------|------|-------------|--------|
+| `transaction_id` | string | sim | — |
+| `value` | number | sim | mínimo 0 |
+| `currency` | string | sim | padrão `^[A-Z]{3}$` |
+| `num_items` | integer | sim | mínimo 1 |
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -122,9 +122,9 @@ window.dataLayer.push({
 
 Usuário cria uma conta.
 
-| Parâmetro | Tipo | Obrigatório |
-|-----------|------|-------------|
-| `method` | string | sim |
+| Parâmetro | Tipo | Obrigatório | Regras |
+|-----------|------|-------------|--------|
+| `method` | string | sim | — |
 
 ```js
 window.dataLayer = window.dataLayer || [];

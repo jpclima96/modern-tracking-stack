@@ -1,0 +1,85 @@
+Building a Modern Tracking Stack #04
+O conferente: por que a qualidade dos dados começa na hora da coleta
+
+Na edição passada, usei o exemplo de um restaurante. Para a cozinha não errar, todo garçom precisa anotar os pedidos numa comanda padrão, sempre com os mesmos campos. Mas ter uma comanda padrão não garante que ela seja preenchida direito. Um garçom esquece a quantidade, outro escreve "duas" em vez de "2", outro anota um prato que nem existe no cardápio.
+
+Por isso, muitos restaurantes têm alguém na passagem, entre o salão e a cozinha, que olha cada comanda antes de ela entrar. Se algo está errado, a comanda volta na hora, com um bilhete dizendo o que corrigir.
+
+Nesta etapa do projeto, eu construí esse conferente para os dados.
+
+
+O problema
+
+Quando uma pessoa usa um site, cada ação dela (ver um produto, colocar no carrinho, comprar) vira um registro que vai para as ferramentas de análise. Na maioria das empresas, ninguém confere esses registros na entrada. Eles seguem direto para os relatórios.
+
+O erro só aparece semanas depois, quando alguém olha um gráfico e acha um número estranho. Aí já é tarde: o dado errado está misturado com todo o resto, e corrigir dá muito trabalho.
+
+E os erros costumam ser bobos:
+
+- uma informação obrigatória que não foi enviada;
+- um número que chegou escrito como texto;
+- uma ação com nome fora do padrão combinado;
+- a moeda escrita como "reais" em vez do código BRL;
+- uma compra com quantidade zero ou valor negativo;
+- o e-mail de um cliente enviado num lugar onde não deveria estar.
+
+Todos eles poderiam ser pegos no momento em que acontecem.
+
+
+A ideia
+
+Conferir os dados logo na entrada, antes que eles se espalhem. Igual ao conferente do restaurante: a comanda só passa se estiver certa.
+
+E tem um detalhe que faz toda a diferença: o conferente precisa dizer qual é o problema. Devolver uma comanda com um "está errado" não ajuda o garçom. Devolver com "faltou a quantidade da mesa 4" resolve na hora.
+
+
+Como fiz no projeto
+
+Eu já tinha um documento que define todas as ações que o projeto mede e as informações de cada uma. Nesta etapa, acrescentei algumas regras de bom senso a esse documento: a moeda precisa ter três letras maiúsculas (como BRL), a quantidade precisa ser pelo menos 1, e preços e valores não podem ser negativos.
+
+Depois, criei o conferente: um pequeno programa que recebe uma lista de registros e confere cada um contra esse documento. Para cada registro, ele responde "aprovado" ou "recusado", e, quando recusa, explica o motivo numa frase curta.
+
+Para testar, preparei sete registros com erros comuns. O conferente recusou os sete, cada um com o motivo certo. Por exemplo:
+
+- a quantidade escrita como texto foi recusada porque deveria ser um número inteiro;
+- a moeda escrita como "reais" foi recusada por formato inválido;
+- a compra com valor negativo foi recusada porque o valor precisa ser zero ou mais.
+
+Também preparei uma visita completa e correta ao site, do primeiro clique até a compra. Os seis registros passaram sem nenhum problema.
+
+Além disso, deixei testes automáticos que verificam o próprio conferente. Assim, se alguém mudar alguma coisa e ele parar de funcionar, os testes avisam.
+
+
+O caso que mais me chamou atenção
+
+Um dos registros de teste era uma compra que trazia o e-mail do cliente junto. O conferente recusou, dizendo que aquela informação estava fora do combinado.
+
+O curioso é que eu não escrevi nenhuma regra sobre e-mail. Lá na primeira etapa do projeto, eu tinha decidido que qualquer informação que não estivesse no documento seria recusada. Essa decisão antiga acabou protegendo um dado pessoal sem nenhum esforço extra.
+
+
+As escolhas que fiz
+
+Coloquei as regras no documento que define os dados, e não dentro do conferente. Assim existe um só lugar para consultar e mudar as regras.
+
+Escolhi verificar só o que dá para ver olhando um registro de cada vez. Algumas checagens precisam comparar vários registros, como descobrir se o mesmo pedido foi contado duas vezes. Essas vão ficar para uma etapa futura, quando os dados já estiverem todos juntos no banco de dados.
+
+E traduzi as mensagens de erro para português simples. A ferramenta que faz a conferência devolve mensagens técnicas e até repetidas. Um pouco de trabalho a mais deixou o resultado fácil de entender para quem precisa corrigir.
+
+
+O que aprendi
+
+Uma boa decisão no começo do projeto continua ajudando lá na frente. A regra de recusar o que não estava combinado protegeu um dado pessoal duas etapas depois.
+
+Um conferente só é útil se explicar o erro. O que ajuda quem vai corrigir é saber exatamente o que precisa mudar.
+
+E saber o que não conferir nesta etapa também foi uma decisão importante. Cada tipo de checagem tem o seu melhor momento.
+
+
+Conclusão
+
+Muita gente pensa em qualidade de dados como algo que se resolve no final, quando o relatório já está pronto. Só que a maioria dos erros pode ser barrada logo no começo, no momento em que o dado nasce, com regras claras e um conferente que explica o que está errado. Quanto mais cedo o erro é pego, mais barato é corrigir.
+
+
+Próxima parte
+
+Agora que os dados são conferidos na entrada, eles precisam ser guardados num lugar onde possam ser analisados. Na próxima edição, eu mostro como esses dados chegam ao banco de dados do projeto, juntando as informações do site com outras fontes.

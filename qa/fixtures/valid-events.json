@@ -1,0 +1,8 @@
+[
+  { "event": "page_view", "params": { "page_location": "https://exemplo.com/", "page_title": "Home · Exemplo" } },
+  { "event": "view_item", "params": { "item_id": "SKU-123", "item_name": "Camiseta Exemplo", "price": 59.9, "currency": "BRL" } },
+  { "event": "add_to_cart", "params": { "item_id": "SKU-123", "quantity": 2, "value": 119.8, "currency": "BRL" } },
+  { "event": "begin_checkout", "params": { "value": 119.8, "currency": "BRL", "num_items": 2 } },
+  { "event": "purchase", "params": { "transaction_id": "T-10002", "value": 119.8, "currency": "BRL", "num_items": 2 } },
+  { "event": "sign_up", "params": { "method": "google" } }
+]

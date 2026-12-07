@@ -54,7 +54,7 @@ O caso que mais me chamou atenção
 
 Um dos registros de teste era uma compra que trazia o e-mail do cliente junto. O conferente recusou, dizendo que aquela informação estava fora do combinado.
 
-O curioso é que eu não escrevi nenhuma regra sobre e-mail. Lá na primeira etapa do projeto, eu tinha decidido que qualquer informação que não estivesse no documento seria recusada. Essa decisão antiga acabou protegendo um dado pessoal sem nenhum esforço extra.
+O curioso é que eu não escrevi nenhuma regra sobre e-mail. Lá na etapa em que escrevi esse documento, eu tinha decidido que qualquer informação que não estivesse no documento seria recusada. Essa decisão antiga acabou protegendo um dado pessoal sem nenhum esforço extra.
 
 
 As escolhas que fiz

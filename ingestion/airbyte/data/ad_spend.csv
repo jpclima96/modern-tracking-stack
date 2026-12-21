@@ -1,0 +1,15 @@
+date,platform,campaign_name,impressions,clicks,spend,currency
+2026-11-01,google_ads,bf_search_brand,3346,74,117.02,BRL
+2026-11-01,meta_ads,bf_remarketing,2221,57,48.58,BRL
+2026-11-02,google_ads,bf_search_brand,2627,32,32.02,BRL
+2026-11-02,meta_ads,bf_remarketing,3678,98,114.08,BRL
+2026-11-03,google_ads,bf_search_brand,3490,82,135.93,BRL
+2026-11-03,meta_ads,bf_remarketing,2417,61,74.61,BRL
+2026-11-04,google_ads,bf_search_brand,4020,92,160.69,BRL
+2026-11-04,meta_ads,bf_remarketing,2050,54,102.51,BRL
+2026-11-05,google_ads,bf_search_brand,3422,50,94.81,BRL
+2026-11-05,meta_ads,bf_remarketing,4853,53,52.74,BRL
+2026-11-06,google_ads,bf_search_brand,3198,56,59.95,BRL
+2026-11-06,meta_ads,bf_remarketing,2346,32,32.61,BRL
+2026-11-07,google_ads,bf_search_brand,4918,91,164.20,BRL
+2026-11-07,meta_ads,bf_remarketing,4089,89,134.63,BRL

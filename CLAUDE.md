@@ -94,7 +94,8 @@ modern-tracking-stack/
 │   └── schema.json           # JSON Schema para validação
 ├── gtm/                      # config exportada do GTM + notas
 ├── ingestion/
-│   └── airbyte/              # definição de fontes/conexões (YAML/JSON)
+│   ├── ga4/                  # export GA4 → BigQuery + amostra offline (NDJSON)
+│   └── airbyte/              # fonte/destino/conexão (JSON) + apply.js
 ├── dbt/                      # projeto dbt (BigQuery)
 │   ├── models/{staging,intermediate,marts}/
 │   ├── seeds/                # dados de exemplo (modo offline)

@@ -1,0 +1,7 @@
+{
+  "name": "mts-ad-spend-to-bigquery",
+  "schedule": { "scheduleType": "manual" },
+  "configurations": {
+    "streams": [{ "name": "ad_spend", "syncMode": "full_refresh_overwrite" }]
+  }
+}

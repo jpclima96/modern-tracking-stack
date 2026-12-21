@@ -37,7 +37,7 @@ SQL · BigQuery · dbt · GA4 · Google Tag Manager · Airbyte · JavaScript (tr
 | 1 | Tracking Plan (contrato) | Measurement | ✅ concluída |
 | 2 | GTM + dataLayer | Tracking Engineering | ✅ concluída |
 | 3 | QA de eventos (Node.js) | Data Quality | ✅ concluída |
-| 4 | Ingestão (Airbyte + GA4→BQ) | Marketing Data Engineering | ⬜ planejada |
+| 4 | Ingestão (Airbyte + GA4→BQ) | Marketing Data Engineering | ✅ concluída |
 | 5 | dbt: staging | Analytics Engineering | ⬜ planejada |
 | 6 | dbt: marts + métricas | Analytics Eng. / Measurement | ⬜ planejada |
 | 7 | Data Quality avançada | Data Quality | ⬜ planejada |
@@ -54,7 +54,7 @@ Cada fase segue o fluxo obrigatório:
 ├── docs/                 # arquitetura, ADRs, dicionário de métricas
 ├── tracking-plan/        # contrato de coleta (fonte de verdade)
 ├── gtm/                  # config do Google Tag Manager
-├── ingestion/airbyte/    # fontes e conexões de ingestão
+├── ingestion/            # GA4 export (amostra) + Airbyte (custo de mídia)
 ├── dbt/                  # projeto dbt (staging → intermediate → marts)
 ├── qa/                   # validação de eventos em Node.js
 ├── content/newsletter/   # newsletter do LinkedIn (uma edição por fase)

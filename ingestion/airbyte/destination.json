@@ -1,0 +1,14 @@
+{
+  "name": "mts-bigquery",
+  "definitionId": "22f6c74f-5699-40ff-833c-4a879ea40133",
+  "configuration": {
+    "project_id": "${GCP_PROJECT_ID}",
+    "dataset_location": "US",
+    "dataset_id": "raw_marketing",
+    "loading_method": { "method": "Standard" },
+    "authentication": {
+      "auth_type": "SERVICE_ACCOUNT_KEY",
+      "credentials_json": "${GCP_SERVICE_ACCOUNT_JSON}"
+    }
+  }
+}

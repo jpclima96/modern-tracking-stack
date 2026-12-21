@@ -8,7 +8,7 @@ Ferramentas de qualidade do Modern Tracking Stack. Tudo aqui deriva do contrato
 ```bash
 cd qa
 npm install                 # primeira vez
-npm run generate            # regenera schema.json + artefatos da dataLayer
+npm run generate            # regenera schema, dataLayer e amostras de ingestão
 npm run check               # falha se algum artefato gerado estiver desatualizado
 npm run validate -- <arq>   # valida um arquivo de eventos capturados
 npm test                    # check + testes automatizados do QA
@@ -21,6 +21,7 @@ npm test                    # check + testes automatizados do QA
 | `generate-schema.js` | Gera `tracking-plan/schema.json` do contrato | 1 |
 | `generate-datalayer.js` | Gera spec e exemplos da dataLayer, validando-os | 2 |
 | `validate-events.js` | Valida eventos capturados contra o schema | 3 |
+| `generate-ingestion-samples.js` | Gera a amostra do export GA4 e o CSV de custo, validando os eventos | 4 |
 
 ## Validador de eventos
 

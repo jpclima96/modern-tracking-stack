@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: ga4
+    description: >
+      Export nativo GA4 → BigQuery (ingestion/ga4/). Em prod, tabelas diárias
+      events_YYYYMMDD no dataset analytics_<property_id>. Offline, o DuckDB lê
+      a amostra NDJSON gerada na Fase 4.
+    schema: "{{ var('ga4_dataset') }}"
+    tables:
+      - name: events
+        identifier: "events_*"
+        description: Um registro por evento, no formato do export GA4.
+        meta:
+          external_location: "read_json('{{ var(\"ga4_sample_path\") }}', format = 'newline_delimited')"

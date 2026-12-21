@@ -1,0 +1,31 @@
+name: modern_tracking_stack
+version: "1.0.0"
+config-version: 2
+profile: modern_tracking_stack
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "logs"]
+
+vars:
+  # Modo offline (DuckDB): caminhos das amostras de ingestão, relativos a dbt/.
+  ga4_sample_path: "../ingestion/ga4/sample/events_sample.ndjson"
+  ad_spend_sample_path: "../ingestion/airbyte/data/ad_spend.csv"
+  # Modo prod (BigQuery): dataset criado pelo export do GA4.
+  ga4_dataset: "{{ env_var('GA4_DATASET', 'analytics_000000000') }}"
+
+models:
+  modern_tracking_stack:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  # Não envia estatísticas anônimas de uso para a dbt Labs.
+  send_anonymous_usage_stats: false
+  # FLOAT de 8 bytes no DuckDB, como o FLOAT64 do BigQuery (evita perder precisão).
+  duckdb_float_as_double: true

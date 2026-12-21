@@ -1,0 +1,18 @@
+# Dois targets (ADR 0009):
+#   offline (padrão) — DuckDB local, lê as amostras de ingestion/. Sem credenciais.
+#   prod             — BigQuery, credenciais só por variável de ambiente.
+modern_tracking_stack:
+  target: offline
+  outputs:
+    offline:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'mts.duckdb') }}"
+      threads: 1
+    prod:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID', 'defina-GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('DBT_BQ_DATASET', 'analytics') }}"
+      keyfile: "{{ env_var('GCP_KEYFILE_PATH', 'defina-GCP_KEYFILE_PATH') }}"
+      location: US
+      threads: 4

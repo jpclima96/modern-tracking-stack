@@ -38,7 +38,7 @@ SQL · BigQuery · dbt · GA4 · Google Tag Manager · Airbyte · JavaScript (tr
 | 2 | GTM + dataLayer | Tracking Engineering | ✅ concluída |
 | 3 | QA de eventos (Node.js) | Data Quality | ✅ concluída |
 | 4 | Ingestão (Airbyte + GA4→BQ) | Marketing Data Engineering | ✅ concluída |
-| 5 | dbt: staging | Analytics Engineering | ⬜ planejada |
+| 5 | dbt: staging | Analytics Engineering | ✅ concluída |
 | 6 | dbt: marts + métricas | Analytics Eng. / Measurement | ⬜ planejada |
 | 7 | Data Quality avançada | Data Quality | ⬜ planejada |
 | 8 | CI/CD | Martech Architecture | ⬜ planejada |
@@ -67,5 +67,5 @@ Registradas como ADRs em [`docs/decisions/`](./docs/decisions/). As principais:
 
 - **BigQuery** como único warehouse; **dbt** como única ferramenta de transformação.
 - **Contract-first**: `tracking-plan/` é a fonte de verdade da coleta.
-- **Offline por padrão**: modelagem sobre *seeds*; conexões reais documentadas.
+- **Offline por padrão**: dbt roda em DuckDB sobre as amostras de ingestão; conexões reais documentadas.
 - **Airbyte** definido como conexão real e versionada.

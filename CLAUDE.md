@@ -61,9 +61,10 @@ Princípios arquiteturais fixos (não alterar sem ADR em `docs/decisions/`):
 - **BigQuery é a única fonte de verdade** (warehouse central).
 - **dbt é a única ferramenta de transformação** — nenhum SQL de produção fora do dbt.
 - **Contract-first no tracking**: `tracking-plan/` é a fonte de verdade da coleta.
-- **Offline por padrão**: modelagem sobre *seeds*; conexões reais são passos documentados.
+- **Offline por padrão**: dbt roda em DuckDB sobre as amostras de `ingestion/` (ADR 0009); conexões reais são passos documentados.
 - **Sem aplicação web** — no máximo um HTML estático para demonstrar o GTM.
-- **Sem Python** — QA/utilitários em Node.js; transformação em SQL/dbt.
+- **Sem Python** — QA/utilitários em Node.js; transformação em SQL/dbt. O dbt é
+  instalado (é um programa em Python), não escrito pelo projeto (ADR 0009).
 
 ## 4. Tecnologias escolhidas
 
@@ -74,6 +75,7 @@ Princípios arquiteturais fixos (não alterar sem ADR em `docs/decisions/`):
 | Ingestão        | Airbyte, GA4 export   | Trazer dados ao BigQuery                 |
 | Warehouse       | BigQuery, SQL         | Armazenamento e consulta                 |
 | Transformação   | dbt                   | Staging → intermediate → marts           |
+| Execução offline| DuckDB                | Motor do dbt sem credenciais (ADR 0009)  |
 | QA              | Node.js               | Validação de eventos contra o schema     |
 | Documentação    | Markdown              | Docs, ADRs, dicionário de métricas       |
 
@@ -98,7 +100,8 @@ modern-tracking-stack/
 │   └── airbyte/              # fonte/destino/conexão (JSON) + apply.js
 ├── dbt/                      # projeto dbt (BigQuery)
 │   ├── models/{staging,intermediate,marts}/
-│   ├── seeds/                # dados de exemplo (modo offline)
+│   ├── macros/               # compatibilidade BigQuery × DuckDB
+│   ├── profiles.yml          # targets offline (DuckDB) e prod (BigQuery)
 │   ├── tests/
 │   └── dbt_project.yml
 ├── qa/                       # QA em Node.js
@@ -145,7 +148,9 @@ modern-tracking-stack/
 - **marts**: nome de negócio (`fct_`, `dim_`), materializado como `table`.
 - Todo model tem um `.yml` com `description` e ao menos um teste.
 - `sources` declaradas em `_sources.yml` por domínio.
-- Modo offline: `seeds/` alimentam os models; conexão real fica documentada.
+- Modo offline: target `offline` (DuckDB) lê as amostras de `ingestion/` via
+  `external_location`, sem seeds. Diferenças de SQL entre BigQuery e DuckDB
+  ficam em macros com `adapter.dispatch` (ADR 0009).
 
 ## 10. Convenções de nomenclatura
 

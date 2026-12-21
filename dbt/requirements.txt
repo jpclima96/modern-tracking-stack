@@ -1,0 +1,6 @@
+# Ferramentas do dbt (instaladas, não escritas pelo projeto — ver ADR 0009).
+# Versões fixas para a instalação se repetir igual.
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+dbt-bigquery==1.12.5
+duckdb==2.0.1

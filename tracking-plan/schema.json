@@ -80,11 +80,13 @@
               },
               "price": {
                 "type": "number",
-                "description": "Preço unitário do produto."
+                "description": "Preço unitário do produto.",
+                "minimum": 0
               },
               "currency": {
                 "type": "string",
-                "description": "Moeda ISO-4217 (ex. BRL)."
+                "description": "Moeda ISO-4217 (ex. BRL).",
+                "pattern": "^[A-Z]{3}$"
               }
             },
             "required": [
@@ -117,15 +119,18 @@
               },
               "quantity": {
                 "type": "integer",
-                "description": "Quantidade adicionada."
+                "description": "Quantidade adicionada.",
+                "minimum": 1
               },
               "value": {
                 "type": "number",
-                "description": "Valor total adicionado (price * quantity)."
+                "description": "Valor total adicionado (price * quantity).",
+                "minimum": 0
               },
               "currency": {
                 "type": "string",
-                "description": "Moeda ISO-4217 (ex. BRL)."
+                "description": "Moeda ISO-4217 (ex. BRL).",
+                "pattern": "^[A-Z]{3}$"
               }
             },
             "required": [
@@ -154,15 +159,18 @@
             "properties": {
               "value": {
                 "type": "number",
-                "description": "Valor total do carrinho no início do checkout."
+                "description": "Valor total do carrinho no início do checkout.",
+                "minimum": 0
               },
               "currency": {
                 "type": "string",
-                "description": "Moeda ISO-4217 (ex. BRL)."
+                "description": "Moeda ISO-4217 (ex. BRL).",
+                "pattern": "^[A-Z]{3}$"
               },
               "num_items": {
                 "type": "integer",
-                "description": "Quantidade de itens no carrinho."
+                "description": "Quantidade de itens no carrinho.",
+                "minimum": 1
               }
             },
             "required": [
@@ -194,15 +202,18 @@
               },
               "value": {
                 "type": "number",
-                "description": "Receita total da transação."
+                "description": "Receita total da transação.",
+                "minimum": 0
               },
               "currency": {
                 "type": "string",
-                "description": "Moeda ISO-4217 (ex. BRL)."
+                "description": "Moeda ISO-4217 (ex. BRL).",
+                "pattern": "^[A-Z]{3}$"
               },
               "num_items": {
                 "type": "integer",
-                "description": "Quantidade de itens comprados."
+                "description": "Quantidade de itens comprados.",
+                "minimum": 1
               }
             },
             "required": [

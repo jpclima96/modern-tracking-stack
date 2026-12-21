@@ -33,7 +33,8 @@
 
 ## Fluxo do dado (contract-first)
 
-1. Um evento nasce em `tracking-plan/events.yaml` (o contrato).
+1. Um evento nasce em `tracking-plan/events.yaml` (o contrato), com tipos,
+   obrigatoriedade e regras de qualidade ([ADR 0005](./decisions/0005-regras-de-qualidade-no-contrato.md)).
 2. O contrato dirige a implementação no **GTM/dataLayer**.
 3. O **QA (Node.js)** valida eventos capturados contra `tracking-plan/schema.json`.
 4. Eventos aprovados chegam ao **BigQuery** (GA4 export / Airbyte).
@@ -57,9 +58,10 @@ Não podem ser substituídos sem um novo ADR justificando o motivo:
 
 | Aspecto        | Offline (padrão do repo)      | Produção (documentada)          |
 |----------------|-------------------------------|---------------------------------|
-| Fonte de dados | `dbt/seeds/` (CSV de exemplo) | GA4 export + Airbyte no BigQuery|
-| Execução dbt   | Compila/roda contra seeds     | Roda contra datasets reais      |
+| Fonte de dados | Amostras em `ingestion/` (NDJSON do export GA4 + CSV de custo) | GA4 export + Airbyte no BigQuery|
+| Execução dbt   | A definir na Fase 5 (o dbt precisa de um warehouse; ver ADR 0008) | Roda contra datasets reais      |
 | Credenciais    | Nenhuma necessária            | Service account GCP             |
 
-Ver [ADR 0003](./decisions/0003-ambiente-offline.md) e
-[ADR 0004](./decisions/0004-airbyte-real.md).
+Ver [ADR 0003](./decisions/0003-ambiente-offline.md),
+[ADR 0004](./decisions/0004-airbyte-real.md) e
+[ADR 0008](./decisions/0008-desenho-da-ingestao.md) (desenho da ingestão).

@@ -1,0 +1,11 @@
+{
+  "name": "mts-ad-spend-csv",
+  "definitionId": "778daa7c-feaf-4db6-96f3-70fd645acc77",
+  "configuration": {
+    "dataset_name": "ad_spend",
+    "format": "csv",
+    "url": "https://raw.githubusercontent.com/jpclima96/modern-tracking-stack/main/ingestion/airbyte/data/ad_spend.csv",
+    "provider": { "storage": "HTTPS", "user_agent": false },
+    "reader_options": "{}"
+  }
+}

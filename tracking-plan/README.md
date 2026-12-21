@@ -35,6 +35,18 @@ arquivos juntos.
 - **Sem PII** — nada de e-mail, nome ou telefone em claro.
 - Valores monetários usam moeda ISO-4217 no parâmetro `currency` (ex. BRL).
 
+## Regras de qualidade (opcionais por parâmetro)
+
+Além de tipo e obrigatoriedade, um parâmetro pode declarar regras que o
+`schema.json` passa a exigir (ver [ADR 0005](../docs/decisions/0005-regras-de-qualidade-no-contrato.md)):
+
+| Regra | Vale para | Uso atual |
+|-------|-----------|-----------|
+| `pattern` | `string` | `currency` deve ter 3 letras maiúsculas (`^[A-Z]{3}$`) |
+| `minimum` | `integer`, `number` | `price`/`value` ≥ 0; `quantity`/`num_items` ≥ 1 |
+
+O gerador recusa regras incoerentes (ex.: `minimum` em `string`).
+
 ## Formato de um evento capturado
 
 O `schema.json` valida um evento no formato:
@@ -47,4 +59,5 @@ O `schema.json` valida um evento no formato:
 - `params` deve conter todos os parâmetros obrigatórios daquele evento, com os
   tipos corretos, e nenhum parâmetro fora do contrato (`additionalProperties: false`).
 
-A validação de eventos reais contra este schema é o tema da **Fase 3 (QA)**.
+Eventos capturados são validados contra este schema por `qa/validate-events.js`
+(Fase 3) — ver [`qa/README.md`](../qa/README.md).

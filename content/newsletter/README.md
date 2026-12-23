@@ -28,6 +28,7 @@ Dica: dá para ditar em partes (uma seção por vez) e colar tudo junto no final
 | 03 | 2 — GTM + dataLayer | `03-datalayer-como-api.md`, `.tecnico.txt`, `.linkedin.txt` | Escrita pelo Claude (formato antigo) |
 | 04 | 3 — QA de eventos | `04-data-quality-comeca-na-coleta.md`, `.tecnico.txt`, `.linkedin.txt` | Escrita pelo Claude (formato antigo) |
 | 05 | 4 — Ingestão | `05-ingestao-ga4-airbyte.roteiro.md` | Roteiro pronto — aguardando ditado |
+| 06 | 5 — dbt staging | `06-dbt-staging-offline.roteiro.md` | Roteiro pronto — aguardando ditado |
 
 Situações possíveis a partir da #05: **roteiro pronto** → **texto recebido** →
 **texto revisado** → **publicado**.

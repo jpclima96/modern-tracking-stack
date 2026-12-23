@@ -49,7 +49,7 @@ Não podem ser substituídos sem um novo ADR justificando o motivo:
 - **BigQuery é a única fonte de verdade** (warehouse central).
 - **dbt é a única ferramenta de transformação** — nenhum SQL de produção fora dele.
 - **Contract-first**: `tracking-plan/` é a fonte de verdade da coleta.
-- **Offline por padrão**: modelagem sobre *seeds*; conexões reais são passos documentados.
+- **Offline por padrão**: dbt roda em DuckDB sobre as amostras de `ingestion/` (ADR 0009); conexões reais são passos documentados.
 - **Sem aplicação web** além de um HTML estático mínimo para demonstrar o GTM.
 - **Sem Python**: QA/utilitários em Node.js; transformação em SQL/dbt.
 - **Qualidade é gate**: dados que falham em testes não avançam de camada.
@@ -59,9 +59,10 @@ Não podem ser substituídos sem um novo ADR justificando o motivo:
 | Aspecto        | Offline (padrão do repo)      | Produção (documentada)          |
 |----------------|-------------------------------|---------------------------------|
 | Fonte de dados | Amostras em `ingestion/` (NDJSON do export GA4 + CSV de custo) | GA4 export + Airbyte no BigQuery|
-| Execução dbt   | A definir na Fase 5 (o dbt precisa de um warehouse; ver ADR 0008) | Roda contra datasets reais      |
+| Execução dbt   | DuckDB local, target `offline` (ADR 0009) | BigQuery, target `prod`         |
 | Credenciais    | Nenhuma necessária            | Service account GCP             |
 
 Ver [ADR 0003](./decisions/0003-ambiente-offline.md),
-[ADR 0004](./decisions/0004-airbyte-real.md) e
-[ADR 0008](./decisions/0008-desenho-da-ingestao.md) (desenho da ingestão).
+[ADR 0004](./decisions/0004-airbyte-real.md),
+[ADR 0008](./decisions/0008-desenho-da-ingestao.md) (desenho da ingestão) e
+[ADR 0009](./decisions/0009-dbt-offline-com-duckdb.md) (dbt offline com DuckDB).

@@ -9,3 +9,7 @@ dbt/logs/
 
 # OS
 .DS_Store
+dbt/.venv/
+dbt/*.duckdb
+dbt/*.duckdb.wal
+dbt/.user.yml

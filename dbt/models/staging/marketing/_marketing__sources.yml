@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: marketing
+    description: >
+      Custo de mídia carregado pelo Airbyte (ingestion/airbyte/) no dataset
+      raw_marketing. Offline, o DuckDB lê o CSV versionado.
+    schema: raw_marketing
+    tables:
+      - name: ad_spend
+        description: Custo por dia e campanha paga.
+        meta:
+          external_location: "read_csv('{{ var(\"ad_spend_sample_path\") }}', header = true)"

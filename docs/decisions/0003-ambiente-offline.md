@@ -1,6 +1,6 @@
 # ADR 0003 — Ambiente offline por padrão
 
-- **Status:** Aceito
+- **Status:** Aceito; o trecho sobre seeds foi substituído pelo [ADR 0009](./0009-dbt-offline-com-duckdb.md)
 - **Data:** 2026-08-22
 
 ## Contexto

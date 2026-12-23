@@ -57,6 +57,9 @@ O que é recusado:
 
 - `fixtures/valid-events.json` — uma sessão completa válida (6 eventos).
 - `fixtures/invalid-events.json` — 7 erros reais de coleta, um por evento.
+- `test/ingestion.test.js` — amostras de ingestão e configuração do Airbyte (Fase 4).
+- `test/dbt-staging.test.js` — liga a staging do dbt ao contrato: todo parâmetro
+  vira coluna, toda coluna está documentada (Fase 5).
 - `test/validate-events.test.js` — testes com o runner nativo do Node
   (`node:test`, sem dependência extra): válidos aceitos, cada inválido recusado
   pelo motivo exato, payloads da Fase 2 aceitos e códigos de saída da CLI.

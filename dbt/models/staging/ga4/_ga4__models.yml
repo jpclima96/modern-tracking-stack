@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_ga4__events
+    description: >
+      Uma linha por evento do export GA4. Desaninha event_params nos parâmetros
+      do contrato (tracking-plan/events.yaml) e nos automáticos do GA4. Sem
+      lógica de sessão ou de negócio.
+    columns:
+      - name: event_key
+        description: Chave do evento (hash de user_pseudo_id, event_timestamp e event_name).
+        data_tests: [unique, not_null]
+      - name: event_date
+        description: Data do evento (event_date do export, fuso da propriedade).
+        data_tests: [not_null]
+      - name: event_at
+        description: Instante do evento (event_timestamp em UTC).
+        data_tests: [not_null]
+      - name: event_name
+        description: Nome do evento. Só nomes do contrato são aceitos.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [page_view, view_item, add_to_cart, begin_checkout, purchase, sign_up]
+      - name: user_pseudo_id
+        description: Identificador anônimo do navegador.
+        data_tests: [not_null]
+      - name: ga_session_id
+        description: Início da sessão em segundos (automático do GA4).
+        data_tests: [not_null]
+      - name: ga_session_number
+        description: Número da sessão do usuário (automático do GA4).
+      - name: page_location
+        description: URL da página (page_view).
+      - name: page_title
+        description: Título da página (page_view).
+      - name: item_id
+        description: SKU do produto (view_item, add_to_cart).
+      - name: item_name
+        description: Nome do produto (view_item).
+      - name: price
+        description: Preço unitário (view_item).
+      - name: quantity
+        description: Quantidade adicionada (add_to_cart).
+      - name: value
+        description: Valor do evento (add_to_cart, begin_checkout, purchase).
+      - name: currency
+        description: Moeda ISO-4217.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [BRL]
+      - name: num_items
+        description: Quantidade de itens (begin_checkout, purchase).
+      - name: transaction_id
+        description: Id da transação (purchase).
+      - name: signup_method
+        description: Método de cadastro (sign_up; parâmetro "method" no contrato).
+      - name: traffic_source
+        description: Origem do tráfego (collected_traffic_source.manual_source).
+      - name: traffic_medium
+        description: Mídia (collected_traffic_source.manual_medium).
+      - name: campaign_name
+        description: Campanha; nulo para tráfego sem campanha.
+      - name: device_category
+        description: mobile ou desktop.
+      - name: country
+        description: País.
+      - name: platform
+        description: Plataforma do GA4 (WEB).

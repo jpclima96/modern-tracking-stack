@@ -9,6 +9,10 @@
  *   ingestion/airbyte/data/ad_spend.csv
  *     Custo de mídia por dia e campanha, lido pelo Airbyte (conector File).
  *
+ *   qa/fixtures/dq/events_bad.ndjson
+ *     A mesma amostra GA4 com 5 problemas plantados de propósito, para o teste
+ *     negativo de Data Quality (Fase 7, qa/dq-negative.js).
+ *
  * Tudo é determinístico (seed fixa): rodar de novo produz os mesmos bytes.
  * Cada evento gerado é convertido de volta para o formato da dataLayer e
  * validado contra o contrato (qa/validate-events.js). As campanhas pagas da
@@ -26,6 +30,7 @@ const { validateEvents } = require("./validate-events");
 const ROOT = path.resolve(__dirname, "..");
 const GA4_PATH = path.join(ROOT, "ingestion", "ga4", "sample", "events_sample.ndjson");
 const SPEND_PATH = path.join(ROOT, "ingestion", "airbyte", "data", "ad_spend.csv");
+const BAD_PATH = path.join(ROOT, "qa", "fixtures", "dq", "events_bad.ndjson");
 
 // Parâmetros que o GA4 adiciona sozinho. Ficam fora do contrato do produto
 // (não são enviados pela dataLayer) e são ignorados na validação.
@@ -184,6 +189,40 @@ function generate() {
   return { rows, dataLayerEvents, spendCsv: spendLines.join("\n") + "\n" };
 }
 
+const sessionOf = (r) => `${r.user_pseudo_id}|${r.event_params.find((p) => p.key === "ga_session_id").value.int_value}`;
+const paramOf = (r, key) => r.event_params.find((p) => p.key === key);
+
+/**
+ * Planta problemas de dado que passam no contrato de coleta, mas que o
+ * warehouse precisa pegar (Fase 7). Cada um corresponde a um teste do dbt.
+ */
+function corrupt(goodRows) {
+  const MISSING_DAY = "20261104";
+  // 1. Dia sem eventos (export do GA4 que falhou num dia).
+  let rows = goodRows.filter((r) => r.event_date !== MISSING_DAY).map((r) => structuredClone(r));
+  const purchases = rows.filter((r) => r.event_name === "purchase");
+
+  // 2. Compra duplicada: o mesmo purchase de novo, 5 segundos depois.
+  const dup = structuredClone(purchases[0]);
+  dup.event_timestamp += 5e6;
+  rows.push(dup);
+
+  // 3. Compra sem checkout: some o begin_checkout de outra sessão com compra.
+  const noCheckout = sessionOf(purchases[1]);
+  rows = rows.filter((r) => !(sessionOf(r) === noCheckout && r.event_name === "begin_checkout"));
+
+  // 4. Valor absurdo num terceiro pedido (passa no contrato: é >= 0).
+  paramOf(purchases[2], "value").value = { double_value: 99999.0 };
+
+  // 5. Erro de digitação na UTM de uma sessão paga.
+  const typoSession = sessionOf(rows.find((r) => r.collected_traffic_source.manual_campaign_name === "bf_search_brand"));
+  for (const r of rows) {
+    if (sessionOf(r) === typoSession) r.collected_traffic_source.manual_campaign_name = "bf_serch_brand";
+  }
+
+  return rows.sort((a, b) => a.event_timestamp - b.event_timestamp);
+}
+
 /** Converte uma linha do export GA4 de volta para { event, params } do contrato. */
 function toDataLayer(row) {
   const params = {};
@@ -208,9 +247,19 @@ function main() {
 
   const ga4Out = rows.map((r) => JSON.stringify(r)).join("\n") + "\n";
 
+  // A amostra corrompida também cumpre o contrato: os problemas plantados
+  // são do tipo que a coleta não vê e o warehouse precisa pegar.
+  const badRows = corrupt(rows);
+  const badInvalid = validateEvents(badRows.map(toDataLayer)).filter((r) => !r.valid);
+  if (badInvalid.length) {
+    console.error("Amostra corrompida viola o contrato:", JSON.stringify(badInvalid, null, 2));
+    process.exit(1);
+  }
+  const badOut = badRows.map((r) => JSON.stringify(r)).join("\n") + "\n";
+
   if (check) {
     const cur = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "");
-    if (cur(GA4_PATH) !== ga4Out || cur(SPEND_PATH) !== spendCsv) {
+    if (cur(GA4_PATH) !== ga4Out || cur(SPEND_PATH) !== spendCsv || cur(BAD_PATH) !== badOut) {
       console.error("Amostras de ingestão desatualizadas. Rode: npm run generate");
       process.exit(1);
     }
@@ -223,6 +272,8 @@ function main() {
   fs.mkdirSync(path.dirname(SPEND_PATH), { recursive: true });
   fs.writeFileSync(GA4_PATH, ga4Out);
   fs.writeFileSync(SPEND_PATH, spendCsv);
+  fs.mkdirSync(path.dirname(BAD_PATH), { recursive: true });
+  fs.writeFileSync(BAD_PATH, badOut);
   console.log(`Amostras geradas: ${rows.length} eventos GA4, ` +
     `${spendCsv.trim().split("\n").length - 1} linhas de custo (eventos válidos no contrato).`);
 }

@@ -15,5 +15,6 @@ aceito; para mudar uma decisão, crie um novo ADR que a substitua (`Supersedes`)
 | [0008](./0008-desenho-da-ingestao.md) | Desenho da camada de ingestão | Aceito |
 | [0009](./0009-dbt-offline-com-duckdb.md) | dbt offline com DuckDB | Aceito |
 | [0010](./0010-atribuicao-pela-sessao.md) | Atribuição pela sessão | Aceito |
+| [0011](./0011-politica-de-severidade-dq.md) | Política de severidade de Data Quality | Aceito |
 
 Formato de cada ADR: **Contexto → Decisão → Consequências → Alternativas**.

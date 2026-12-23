@@ -10,7 +10,8 @@
     "check": "node generate-schema.js --check && node generate-datalayer.js --check && node generate-ingestion-samples.js --check",
     "validate": "node validate-events.js",
     "test": "npm run check && node --test test/*.test.js",
-    "generate-samples": "node generate-ingestion-samples.js"
+    "generate-samples": "node generate-ingestion-samples.js",
+    "dq:negative": "node dq-negative.js"
   },
   "license": "MIT",
   "dependencies": {

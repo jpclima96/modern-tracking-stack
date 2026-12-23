@@ -70,17 +70,23 @@ tabelas de consumo. As métricas estão definidas em
 
 ## Testes
 
-- 51 testes genéricos nos `.yml` (`unique`, `not_null`, `accepted_values`,
-  `relationships`).
-- 5 testes singulares: contagem fonte = staging (2) e reconciliação entre
-  camadas (3): pedidos = transações distintas, mesma receita nos três marts,
-  todo custo da staging no mart de campanhas.
+- 53 testes genéricos nos `.yml` (`unique`, `not_null`, `accepted_values`,
+  `relationships` e o genérico do projeto `accepted_range`, em
+  `tests/generic/`).
+- 10 testes singulares:
+  - contagem fonte = staging (2);
+  - reconciliação entre camadas (3);
+  - Data Quality da Fase 7 (5): freshness, dia faltando, compra duplicada na
+    origem, compra sem checkout, campanha sem custo.
 - 1 teste unitário do dbt: `int_ga4__orders` remove uma compra duplicada.
+- Severidade (erro bloqueia, aviso investiga) e catálogo completo em
+  [`docs/data-quality.md`](../docs/data-quality.md).
 - Em `qa/test/dbt-staging.test.js` (Node.js), a staging é amarrada ao
   contrato: todo parâmetro de `tracking-plan/events.yaml` precisa virar
   coluna, toda coluna precisa estar documentada, e os `accepted_values` de
   `event_name` precisam ser exatamente os eventos do contrato.
 
-Resultado offline: `PASS=64 WARN=0 ERROR=0` (7 modelos, 51 genéricos, 5
-singulares, 1 unitário). Em `qa/test/metrics.test.js`, toda coluna citada no
+Resultado offline: `PASS=71 WARN=0 ERROR=0` (7 modelos, 53 genéricos, 10
+singulares, 1 unitário). O teste negativo (`cd qa && npm run dq:negative`)
+roda o mesmo projeto sobre uma amostra corrompida. Em `qa/test/metrics.test.js`, toda coluna citada no
 dicionário de métricas precisa existir no mart indicado.

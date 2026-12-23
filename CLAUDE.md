@@ -89,6 +89,7 @@ modern-tracking-stack/
 ├── README.md                 # visão geral + índice de fases
 ├── docs/
 │   ├── architecture.md       # arquitetura viva
+│   ├── data-quality.md       # política de severidade e catálogo de testes
 │   ├── decisions/            # ADRs (Architecture Decision Records)
 │   └── metrics/              # dicionário de métricas / KPIs
 ├── tracking-plan/            # CONTRATO de coleta (fonte de verdade)
@@ -181,6 +182,11 @@ modern-tracking-stack/
 - **dbt**: todo model tem testes (`not_null`, `unique`, `relationships`,
   `accepted_values` conforme aplicável) + testes customizados quando preciso.
 - **YAML/JSON**: validados por lint no CI.
+- **Severidade** (ADR 0011): erro bloqueia (corrompe métricas); aviso sinaliza
+  algo a investigar. Só entra teste com ação clara; catálogo em
+  `docs/data-quality.md`.
+- Toda verificação de qualidade nova precisa ser provada pelo **teste negativo**
+  (`qa/dq-negative.js`): um problema plantado na amostra corrompida que ela pega.
 - Um teste que falha **bloqueia** o avanço — nunca desabilitar teste para passar.
 - Testes rodam localmente e no CI antes do merge.
 

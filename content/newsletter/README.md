@@ -30,6 +30,7 @@ Dica: dá para ditar em partes (uma seção por vez) e colar tudo junto no final
 | 05 | 4 — Ingestão | `05-ingestao-ga4-airbyte.roteiro.md` | Roteiro pronto — aguardando ditado |
 | 06 | 5 — dbt staging | `06-dbt-staging-offline.roteiro.md` | Roteiro pronto — aguardando ditado |
 | 07 | 6 — Marts e métricas | `07-marts-roas-atribuicao.roteiro.md` | Roteiro pronto — aguardando ditado |
+| 08 | 7 — Data Quality avançada | `08-data-quality-no-warehouse.roteiro.md` | Roteiro pronto — aguardando ditado |
 
 Situações possíveis a partir da #05: **roteiro pronto** → **texto recebido** →
 **texto revisado** → **publicado**.

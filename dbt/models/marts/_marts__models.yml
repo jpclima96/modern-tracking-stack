@@ -79,7 +79,18 @@ models:
         description: Identificador anônimo do navegador.
       - name: revenue
         description: Receita do pedido.
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - accepted_range:
+              name: fct_orders_revenue_nao_negativa
+              arguments:
+                min_value: 0
+          - accepted_range:
+              name: warn_fct_orders_revenue_acima_do_teto
+              arguments:
+                max_value: 10000
+              config:
+                severity: warn
       - name: currency
         description: Moeda ISO-4217.
         data_tests:

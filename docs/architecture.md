@@ -39,7 +39,9 @@
 3. O **QA (Node.js)** valida eventos capturados contra `tracking-plan/schema.json`.
 4. Eventos aprovados chegam ao **BigQuery** (GA4 export / Airbyte).
 5. O **dbt** transforma: `staging` (limpeza 1:1) → `intermediate` (lógica) → `marts` (negócio).
-6. **Testes dbt** e contratos garantem qualidade antes de cada avanço de camada.
+6. **Testes dbt** e contratos garantem qualidade antes de cada avanço de camada:
+   erros bloqueiam os modelos seguintes, avisos sinalizam
+   ([Data Quality](./data-quality.md), [ADR 0011](./decisions/0011-politica-de-severidade-dq.md)).
 7. **Marts** (`fct_sessions`, `fct_orders`, `fct_campaign_performance_daily`) e o
    [dicionário de métricas](./metrics/metrics.md) entregam KPIs confiáveis, com
    atribuição pela sessão ([ADR 0010](./decisions/0010-atribuicao-pela-sessao.md)).

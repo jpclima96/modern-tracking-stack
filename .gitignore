@@ -13,3 +13,4 @@ dbt/.venv/
 dbt/*.duckdb
 dbt/*.duckdb.wal
 dbt/.user.yml
+dbt/target-dq-negative/

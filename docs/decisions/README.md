@@ -14,5 +14,6 @@ aceito; para mudar uma decisão, crie um novo ADR que a substitua (`Supersedes`)
 | [0007](./0007-newsletter-roteiro-e-texto-ditado.md) | Newsletter: roteiro + texto ditado pelo autor | Aceito |
 | [0008](./0008-desenho-da-ingestao.md) | Desenho da camada de ingestão | Aceito |
 | [0009](./0009-dbt-offline-com-duckdb.md) | dbt offline com DuckDB | Aceito |
+| [0010](./0010-atribuicao-pela-sessao.md) | Atribuição pela sessão | Aceito |
 
 Formato de cada ADR: **Contexto → Decisão → Consequências → Alternativas**.

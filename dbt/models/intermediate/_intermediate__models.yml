@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_ga4__orders
+    description: >
+      Uma linha por transação, sem compras duplicadas (fica o primeiro purchase
+      de cada transaction_id). Fonte única de pedidos e receita.
+    columns:
+      - name: transaction_id
+        description: Id da transação.
+        data_tests: [unique, not_null]
+      - name: session_key
+        description: Sessão em que a compra aconteceu.
+        data_tests: [not_null]
+      - name: revenue
+        description: Receita da transação (parâmetro value do purchase).
+        data_tests: [not_null]
+
+  - name: int_ga4__sessions
+    description: >
+      Uma linha por sessão GA4 (user_pseudo_id + ga_session_id). Origem e
+      campanha = as do primeiro evento da sessão (ADR 0010). Etapas do funil
+      por sessão; pedidos e receita de int_ga4__orders.
+    columns:
+      - name: session_key
+        description: Hash de user_pseudo_id e ga_session_id.
+        data_tests: [unique, not_null]
+      - name: session_date
+        description: Data do primeiro evento da sessão.
+        data_tests: [not_null]
+
+unit_tests:
+  - name: int_ga4__orders_remove_compra_duplicada
+    description: >
+      O mesmo transaction_id registrado duas vezes (recarga da página de
+      confirmação) vira um pedido só, com a receita contada uma vez.
+    model: int_ga4__orders
+    given:
+      - input: ref('stg_ga4__events')
+        rows:
+          - {event_name: purchase, transaction_id: T-1, event_at: "2026-11-01 10:00:00", event_date: "2026-11-01", user_pseudo_id: u1, ga_session_id: 1, value: 100.0, currency: BRL, num_items: 1}
+          - {event_name: purchase, transaction_id: T-1, event_at: "2026-11-01 10:00:05", event_date: "2026-11-01", user_pseudo_id: u1, ga_session_id: 1, value: 100.0, currency: BRL, num_items: 1}
+          - {event_name: purchase, transaction_id: T-2, event_at: "2026-11-01 11:00:00", event_date: "2026-11-01", user_pseudo_id: u2, ga_session_id: 2, value: 50.0, currency: BRL, num_items: 2}
+          - {event_name: page_view, transaction_id: null, event_at: "2026-11-01 09:59:00", event_date: "2026-11-01", user_pseudo_id: u1, ga_session_id: 1, value: null, currency: null, num_items: null}
+    expect:
+      rows:
+        - {transaction_id: T-1, revenue: 100.0, ordered_at: "2026-11-01 10:00:00"}
+        - {transaction_id: T-2, revenue: 50.0, ordered_at: "2026-11-01 11:00:00"}

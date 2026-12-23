@@ -40,7 +40,9 @@
 4. Eventos aprovados chegam ao **BigQuery** (GA4 export / Airbyte).
 5. O **dbt** transforma: `staging` (limpeza 1:1) → `intermediate` (lógica) → `marts` (negócio).
 6. **Testes dbt** e contratos garantem qualidade antes de cada avanço de camada.
-7. **Marts** e o **dicionário de métricas** entregam KPIs confiáveis.
+7. **Marts** (`fct_sessions`, `fct_orders`, `fct_campaign_performance_daily`) e o
+   [dicionário de métricas](./metrics/metrics.md) entregam KPIs confiáveis, com
+   atribuição pela sessão ([ADR 0010](./decisions/0010-atribuicao-pela-sessao.md)).
 
 ## Princípios arquiteturais fixos
 

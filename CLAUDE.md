@@ -101,6 +101,7 @@ modern-tracking-stack/
 ├── dbt/                      # projeto dbt (BigQuery)
 │   ├── models/{staging,intermediate,marts}/
 │   ├── macros/               # compatibilidade BigQuery × DuckDB
+│   ├── analyses/             # consultas de exemplo sobre os marts
 │   ├── profiles.yml          # targets offline (DuckDB) e prod (BigQuery)
 │   ├── tests/
 │   └── dbt_project.yml

@@ -60,6 +60,8 @@ O que é recusado:
 - `test/ingestion.test.js` — amostras de ingestão e configuração do Airbyte (Fase 4).
 - `test/dbt-staging.test.js` — liga a staging do dbt ao contrato: todo parâmetro
   vira coluna, toda coluna está documentada (Fase 5).
+- `test/metrics.test.js` — toda coluna citada no dicionário de métricas existe
+  no mart indicado (Fase 6).
 - `test/validate-events.test.js` — testes com o runner nativo do Node
   (`node:test`, sem dependência extra): válidos aceitos, cada inválido recusado
   pelo motivo exato, payloads da Fase 2 aceitos e códigos de saída da CLI.

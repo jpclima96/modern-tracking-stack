@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: fct_sessions
+    description: >
+      Uma linha por sessão, com origem, campanha (atribuição pela sessão,
+      ADR 0010) e etapas do funil. Base das métricas de funil.
+    columns:
+      - name: session_key
+        description: Chave da sessão.
+        data_tests: [unique, not_null]
+      - name: user_pseudo_id
+        description: Identificador anônimo do navegador.
+        data_tests: [not_null]
+      - name: session_date
+        description: Data de início da sessão.
+        data_tests: [not_null]
+      - name: session_start_at
+        description: Instante do primeiro evento.
+      - name: session_end_at
+        description: Instante do último evento.
+      - name: landing_page
+        description: page_location do primeiro evento.
+      - name: traffic_source
+        description: Origem da sessão.
+      - name: traffic_medium
+        description: Mídia da sessão.
+      - name: campaign_name
+        description: Campanha da sessão; nulo sem campanha.
+      - name: is_paid_campaign
+        description: Verdadeiro quando a sessão veio de uma campanha.
+        data_tests: [not_null]
+      - name: device_category
+        description: mobile ou desktop.
+      - name: events
+        description: Eventos na sessão.
+      - name: page_views
+        description: page_view na sessão.
+      - name: has_view_item
+        description: A sessão viu algum produto.
+      - name: has_add_to_cart
+        description: A sessão adicionou ao carrinho.
+      - name: has_begin_checkout
+        description: A sessão iniciou checkout.
+      - name: has_purchase
+        description: A sessão teve evento purchase.
+        data_tests: [not_null]
+      - name: has_sign_up
+        description: A sessão teve cadastro.
+      - name: orders
+        description: Pedidos (transações sem duplicata) na sessão.
+        data_tests: [not_null]
+      - name: revenue
+        description: Receita dos pedidos da sessão.
+        data_tests: [not_null]
+
+  - name: fct_orders
+    description: >
+      Uma linha por pedido (transação sem duplicata), com a campanha da sessão
+      em que aconteceu.
+    columns:
+      - name: transaction_id
+        description: Id da transação.
+        data_tests: [unique, not_null]
+      - name: ordered_at
+        description: Instante do pedido.
+      - name: order_date
+        description: Data do pedido.
+        data_tests: [not_null]
+      - name: session_key
+        description: Sessão do pedido.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_sessions')
+                field: session_key
+      - name: user_pseudo_id
+        description: Identificador anônimo do navegador.
+      - name: revenue
+        description: Receita do pedido.
+        data_tests: [not_null]
+      - name: currency
+        description: Moeda ISO-4217.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [BRL]
+      - name: num_items
+        description: Itens no pedido.
+      - name: traffic_source
+        description: Origem da sessão do pedido.
+      - name: traffic_medium
+        description: Mídia da sessão do pedido.
+      - name: campaign_name
+        description: Campanha da sessão do pedido; nulo sem campanha.
+
+  - name: fct_campaign_performance_daily
+    description: >
+      Dia × campanha paga: custo, impressões e cliques (Airbyte) ao lado de
+      sessões, pedidos e receita no site (GA4). Só colunas somáveis; taxas são
+      calculadas como soma/soma (docs/metrics/metrics.md).
+    columns:
+      - name: campaign_day_key
+        description: Hash de data e campanha.
+        data_tests: [unique, not_null]
+      - name: performance_date
+        description: Dia (custo) ou data de início da sessão (site).
+        data_tests: [not_null]
+      - name: campaign_name
+        description: Campanha.
+        data_tests: [not_null]
+      - name: platform
+        description: Plataforma de mídia; nulo se a campanha não tiver custo no dia.
+      - name: impressions
+        description: Impressões.
+        data_tests: [not_null]
+      - name: clicks
+        description: Cliques.
+        data_tests: [not_null]
+      - name: spend
+        description: Custo.
+        data_tests: [not_null]
+      - name: sessions
+        description: Sessões no site vindas da campanha.
+        data_tests: [not_null]
+      - name: sessions_with_add_to_cart
+        description: Sessões da campanha com add_to_cart.
+      - name: sessions_with_purchase
+        description: Sessões da campanha com purchase.
+      - name: orders
+        description: Pedidos atribuídos à campanha.
+        data_tests: [not_null]
+      - name: revenue
+        description: Receita atribuída à campanha.
+        data_tests: [not_null]
+      - name: currency
+        description: Moeda.

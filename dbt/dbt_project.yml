@@ -6,6 +6,7 @@ profile: modern_tracking_stack
 model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
+analysis-paths: ["analyses"]
 clean-targets: ["target", "logs"]
 
 vars:

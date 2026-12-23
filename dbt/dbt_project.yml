@@ -6,6 +6,7 @@ profile: modern_tracking_stack
 model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
+analysis-paths: ["analyses"]
 clean-targets: ["target", "logs"]
 
 vars:
@@ -14,6 +15,9 @@ vars:
   ad_spend_sample_path: "../ingestion/airbyte/data/ad_spend.csv"
   # Modo prod (BigQuery): dataset criado pelo export do GA4.
   ga4_dataset: "{{ env_var('GA4_DATASET', 'analytics_000000000') }}"
+  # Data Quality (Fase 7)
+  freshness_max_hours: 48          # o export diário do GA4 chega no dia seguinte
+  offline_as_of: "2026-11-08 00:00:00"  # referência de "agora" para a amostra fixa
 
 models:
   modern_tracking_stack:

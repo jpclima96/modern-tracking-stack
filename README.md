@@ -39,8 +39,8 @@ SQL · BigQuery · dbt · GA4 · Google Tag Manager · Airbyte · JavaScript (tr
 | 3 | QA de eventos (Node.js) | Data Quality | ✅ concluída |
 | 4 | Ingestão (Airbyte + GA4→BQ) | Marketing Data Engineering | ✅ concluída |
 | 5 | dbt: staging | Analytics Engineering | ✅ concluída |
-| 6 | dbt: marts + métricas | Analytics Eng. / Measurement | ⬜ planejada |
-| 7 | Data Quality avançada | Data Quality | ⬜ planejada |
+| 6 | dbt: marts + métricas | Analytics Eng. / Measurement | ✅ concluída |
+| 7 | Data Quality avançada | Data Quality | ✅ concluída |
 | 8 | CI/CD | Martech Architecture | ⬜ planejada |
 
 Cada fase segue o fluxo obrigatório:

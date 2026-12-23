@@ -11,7 +11,7 @@ conversão, com dados confiáveis e governados.
 
 ## Eventos → perguntas de negócio
 
-| Evento | Pergunta de negócio | Métrica derivada (fase de dbt) |
+| Evento | Pergunta de negócio | Métrica derivada ([dicionário](./metrics.md)) |
 |--------|---------------------|--------------------------------|
 | `page_view` | Quanto tráfego e quais páginas são vistas? | Pageviews, páginas por sessão |
 | `view_item` | Quais produtos atraem interesse? | Product views por item |
@@ -30,13 +30,12 @@ view_item → add_to_cart → begin_checkout → purchase
 ```
 
 Cada passo permite medir uma taxa de conversão entre etapas (ex.: quantos que
-adicionam ao carrinho iniciam o checkout). As métricas concretas são definidas
-quando os marts forem construídos (Fase 6); aqui fica registrado **o que** cada
-evento serve para medir.
+adicionam ao carrinho iniciam o checkout). As fórmulas, os marts de onde saem e
+os valores na amostra estão no [dicionário de métricas](./metrics.md) (Fase 6).
 
 ## Princípios de medição
 
 - **Uma pergunta por evento** — evita eventos órfãos e coleta sem uso.
 - **Sem PII** — medimos comportamento, não identidade pessoal.
 - **Rastreabilidade** — cada métrica final referencia sua origem via linhagem dbt
-  (Fase 6 em diante).
+  e o mart/coluna indicados no dicionário.

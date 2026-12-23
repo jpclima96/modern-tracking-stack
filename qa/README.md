@@ -12,6 +12,7 @@ npm run generate            # regenera schema, dataLayer e amostras de ingestão
 npm run check               # falha se algum artefato gerado estiver desatualizado
 npm run validate -- <arq>   # valida um arquivo de eventos capturados
 npm test                    # check + testes automatizados do QA
+npm run dq:negative         # teste negativo de Data Quality (requer dbt/.venv)
 ```
 
 ## Scripts
@@ -21,7 +22,8 @@ npm test                    # check + testes automatizados do QA
 | `generate-schema.js` | Gera `tracking-plan/schema.json` do contrato | 1 |
 | `generate-datalayer.js` | Gera spec e exemplos da dataLayer, validando-os | 2 |
 | `validate-events.js` | Valida eventos capturados contra o schema | 3 |
-| `generate-ingestion-samples.js` | Gera a amostra do export GA4 e o CSV de custo, validando os eventos | 4 |
+| `generate-ingestion-samples.js` | Gera a amostra do export GA4, o CSV de custo e a amostra corrompida da Fase 7, validando os eventos | 4, 7 |
+| `dq-negative.js` | Roda o dbt sobre a amostra corrompida e confere quais testes reagem | 7 |
 
 ## Validador de eventos
 
@@ -60,6 +62,8 @@ O que é recusado:
 - `test/ingestion.test.js` — amostras de ingestão e configuração do Airbyte (Fase 4).
 - `test/dbt-staging.test.js` — liga a staging do dbt ao contrato: todo parâmetro
   vira coluna, toda coluna está documentada (Fase 5).
+- `test/metrics.test.js` — toda coluna citada no dicionário de métricas existe
+  no mart indicado (Fase 6).
 - `test/validate-events.test.js` — testes com o runner nativo do Node
   (`node:test`, sem dependência extra): válidos aceitos, cada inválido recusado
   pelo motivo exato, payloads da Fase 2 aceitos e códigos de saída da CLI.
